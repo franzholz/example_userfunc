@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace JambageCom\TtBoard\Controller;
+namespace JambageCom\ExampleUserfunc\Controller;
 
 
 /*
@@ -65,8 +65,7 @@ class RegisterPluginController
      * @var array
      */
     public $conf = [];
-    public $extensionKey = 'tt_board';
-
+    public $extensionKey = 'example_userfunc';
 
     /**
      * This setter is called when the plugin is called from UserContentObject (USER)
@@ -98,8 +97,8 @@ class RegisterPluginController
     }
 
     /**
-    * Main board function. Call this from TypoScript
-    */
+     * Main board function. Call this from TypoScript
+     */
     #[AsAllowedCallable]
     public function main(
         string $content,
@@ -110,10 +109,10 @@ class RegisterPluginController
         // Setting piVars:
         if ($this->prefixId) {
             $this->piVars =
-                self::getRequestPostOverGetParameterWithPrefix(
-                    $this->prefixId,
-                    $request
-                );
+            self::getRequestPostOverGetParameterWithPrefix(
+                $this->prefixId,
+                $request
+            );
         }
         $codeArray = $this->getCodeArray($conf);
         $allowCaching = !empty($conf['allowCaching']) ? 1 : 0;
@@ -135,8 +134,8 @@ class RegisterPluginController
                 $setup['10.']
             );
             unset($newConf['userFunc.']);
-
             $contentObjectType = $setup['10'];
+
             if (
                 !$allowCaching &&
                 !strpos($contentObjectType, '_INT')
@@ -148,11 +147,13 @@ class RegisterPluginController
             $newSetup['10'] = $contentObjectType;
             $newSetup['10.'] = $newConf;
             $content .=
-                $this->cObj->cObjGetSingle(
-                    $setupCode,
-                    $newSetup
-                );
+            $this->cObj->cObjGetSingle(
+                $setupCode,
+                $newSetup
+            );
         }
+
+        $content .= 'HALLO von der Example UserFunc';
         return $content;
     }
 
@@ -182,17 +183,16 @@ class RegisterPluginController
     public function processCode(
         $theCode,
         &$content,
-        Composite $composite,
         ServerRequestInterface $request,
     ): void {
         $action = GeneralUtility::makeInstance(
             ActionController::class
         );
+
         $action->processCode(
             $this->cObj,
             $theCode,
             $content,
-            $composite,
             $request
         );
     }
@@ -204,7 +204,7 @@ class RegisterPluginController
 
         if (isset($this->cObj->data['pi_flexform'])) {
             $this->cObj->data['pi_flexform'] =
-                GeneralUtility::xml2array($this->cObj->data['pi_flexform']);
+            GeneralUtility::xml2array($this->cObj->data['pi_flexform']);
 
             $config['code'] = ConfigUtility::getSetupOrFFvalue(
                 $this->cObj,
@@ -229,83 +229,14 @@ class RegisterPluginController
         return ($codeArray);
     }
 
+
+    #[AsAllowedCallable]
     public function help(
         string $content,
         array $conf,
         ServerRequestInterface $request,
     ) : string {
-        $composite = $this->init($content, $conf, $request);
-        $this->processCode('HELP', $content, $composite, $request);
-        return $content;
-    }
-
-    public function listCategories(
-        string $content,
-        array $conf,
-        ServerRequestInterface $request,
-    ) : string {
-        $composite = $this->init($content, $conf, $request);
-        $this->processCode('LIST_CATEGORIES', $content, $composite, $request);
-        return $content;
-    }
-
-    public function listForums(
-        string $content,
-        array $conf,
-        ServerRequestInterface $request,
-    ) : string {
-        $composite = $this->init($content, $conf, $request);
-        $this->processCode('LIST_FORUMS', $content, $composite, $request);
-        return $content;
-    }
-
-    public function forum(
-        string $content,
-        array $conf,
-        ServerRequestInterface $request,
-    ) : string {
-        $composite = $this->init($content, $conf, $request);
-        $this->processCode('FORUM', $content, $composite, $request);
-        return $content;
-    }
-
-    public function postForm(
-        string $content,
-        array $conf,
-        ServerRequestInterface $request,
-    ) : string {
-        $composite = $this->init($content, $conf, $request);
-        $this->processCode('POSTFORM', $content, $composite, $request);
-        return $content;
-    }
-
-    public function postFormReply(
-        string $content,
-        array $conf,
-        ServerRequestInterface $request,
-    ) : string {
-        $composite = $this->init($content, $conf, $request);
-        $this->processCode('POSTFORM_REPLY', $content, $composite, $request);
-        return $content;
-    }
-
-    public function thread(
-        string $content,
-        array $conf,
-        ServerRequestInterface $request,
-    ) : string {
-        $composite = $this->init($content, $conf, $request);
-        $this->processCode('POSTFORM_THREAD', $content, $composite, $request);
-        return $content;
-    }
-
-    public function threadTree(
-        string $content,
-        array $conf,
-        ServerRequestInterface $request,
-    ) : string {
-        $composite = $this->init($content, $conf, $request);
-        $this->processCode('THREAD_TREE', $content, $composite, $request);
+        $this->processCode('HELP', $content, $request);
         return $content;
     }
 }

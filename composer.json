@@ -42,7 +42,7 @@
   "extra": {
     "typo3/cms": {
       "extension-key": "example_userfunc",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "Package": {
           "providesPackages": {}
       }
