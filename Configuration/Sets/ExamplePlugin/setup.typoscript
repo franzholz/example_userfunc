@@ -1,0 +1,19 @@
+
+
+## This enables the tt_content.list item to display the forum, tree style:
+plugin.example_userfunc = USER_INT
+plugin.example_userfunc {
+  userFunc = JambageCom\ExampleUserfunc\Controller\ExamplePluginController->main
+  userFunc {
+    HELP = COA
+    HELP {
+      10 = USER_INT
+      10.userFunc = JambageCom\ExampleUserfunc\Controller\ExamplePluginController->help
+    }
+  }
+}
+
+tt_content.exampleuserfunc_plugin =< lib.contentElement
+tt_content.exampleuserfunc_plugin.templateName = generic
+tt_content.exampleuserfunc_plugin.20 < plugin.example_userfunc
+

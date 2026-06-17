@@ -1,0 +1,26 @@
+<T3DataStructure>
+	<meta>
+	    <langDisable>1</langDisable>
+	</meta>
+	  <ROOT>
+	    <type>array</type>
+	    <el>
+	      <display_mode>
+			<label>LLL:EXT:example_userfunc/Resources/Private/Language/locallang_tca.xlf:tt_content.pi_flexform.display_mode</label>
+			<config>
+				<type>select</type>
+				<renderType>selectMultipleSideBySide</renderType>
+				<items>
+					<numindex index="1">
+						<numindex index="0">LLL:EXT:example_userfunc/Resources/Private/Language/locallang_tca.xlf:tt_content.pi_flexform.display_mode.1</numindex>
+						<numindex index="1">HELP</numindex>
+					</numindex>
+				</items>
+				<size>5</size>
+				<minitems>1</minitems>
+				<maxitems>2</maxitems>
+			</config>
+	      </display_mode>
+	    </el>
+	  </ROOT>
+</T3DataStructure>

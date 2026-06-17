@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+	<file source-language="en" datatype="plaintext" original="EXT:example_userfunc/Resources/Private/Language/locallang_tca.xlf" date="2026-06-15T19:54:00Z" product-name="example_userfunc">
+		<header/>
+		<body>
+			<trans-unit id="pi_example_plugin" resname="pi_example_plugin">
+				<source>Example User Function Plugin</source>
+			</trans-unit>
+			<trans-unit id="tt_content.pi_flexform.display_mode" resname="tt_content.pi_flexform.display_mode">
+				<source>Display mode</source>
+			</trans-unit>
+			<trans-unit id="tt_content.pi_flexform.display_mode.1" resname="tt_content.pi_flexform.display_mode.1">
+				<source>Example: Help</source>
+			</trans-unit>
+		</body>
+	</file>^
+</xliff>

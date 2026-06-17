@@ -1,0 +1,5 @@
+
+plugin.example_userfunc {
+    # cat=plugin.example_userfunc; type=string; label= Moderator email: This email address will get a mail message.
+  adminEmail  =
+}

@@ -1,0 +1,6 @@
+name: jambagecom/example-userfunc-plugin
+label: Example userFunc
+settings:
+  website:
+    background:
+      color: '#386492'

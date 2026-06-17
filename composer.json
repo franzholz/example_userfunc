@@ -1,0 +1,51 @@
+{
+  "name": "jambagecom/example-userfunc",
+  "type": "typo3-cms-extension",
+  "description": "Study example for userFunc setup.",
+  "keywords": [
+    "TYPO3",
+    "extension"
+  ],
+  "support": {
+    "issues": "https://github.com/franzholz/example_userfunc/issues"
+  },
+  "homepage": "https://jambage.com",
+  "authors": [
+    {
+      "name": "Franz Holzinger",
+      "role": "Developer",
+      "homepage": "https://ttproducts.de"
+    }
+  ],
+  "license": [
+    "GPL-2.0-or-later"
+  ],
+  "require": {
+    "php": ">=8.2.0",
+    "ext-pdo": "*",
+    "typo3/cms-core": "^14",
+    "typo3/cms-extensionmanager": "^14",
+    "typo3/cms-felogin": "^14",
+    "typo3/cms-filemetadata": "^14",
+    "typo3/cms-tstemplate": "^14",
+    "jambagecom/div2007": "^2.4.2"
+  },
+  "autoload": {
+    "psr-4": {
+      "JambageCom\\ExampleUserfunc\\": "Classes"
+    }
+  },
+  "suggest": {
+    "friendsoftypo3/sys-action": "^14",
+    "friendsoftypo3/taskcenter": "^14"
+  },
+  "extra": {
+    "typo3/cms": {
+      "extension-key": "example_userfunc",
+      "version": "1.0.0",
+      "Package": {
+          "providesPackages": {}
+      }
+    }
+  }
+}
