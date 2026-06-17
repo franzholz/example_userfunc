@@ -1,10 +1,10 @@
-Example for userfunc
+Example for userFunc
 ====================
 
 What is does
 ------------
 
-This extension gives you an example how to use the TypoScript userFunc function of a
+This TYPO3 extension gives you an example how to use the TypoScript userFunc function of a
 USER cObject.
 
 
